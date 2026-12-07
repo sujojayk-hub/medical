@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <span class="badge bg-primary-light text-primary mb-3 px-3 py-2 rounded-pill fs-6 font-weight-semibold">
+                <i class="fa-solid fa-graduation-cap me-2"></i>Academic Insight
+            </span>
+            <h1 class="page-title fw-extrabold mb-3">Understanding Medical Artificial Intelligence</h1>
+            <p class="text-muted lead">Discover how deep neural networks are transforming clinical diagnostic pipelines and enabling early disease detection.</p>
+        </div>
+    </div>
+
+    <!-- AI/ML/DL Hierarchy cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass-card border-0 h-100 shadow-sm card-hover p-3">
+                <div class="card-body">
+                    <div class="icon-badge mb-3 bg-primary-light text-primary">
+                        <i class="fa-solid fa-robot fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Artificial Intelligence</h5>
+                    <p class="text-secondary small mb-0">The overarching science of simulating human cognitive processes in computer systems, enabling machines to perceive, reason, and solve clinical challenges.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass-card border-0 h-100 shadow-sm card-hover p-3">
+                <div class="card-body">
+                    <div class="icon-badge mb-3 bg-success-light text-success">
+                        <i class="fa-solid fa-brain-circuit fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Machine Learning</h5>
+                    <p class="text-secondary small mb-0">A subset of AI where algorithms learn statistical patterns directly from patient data, refining their diagnostic accuracy through training feedback loop without explicit coding.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass-card border-0 h-100 shadow-sm card-hover p-3">
+                <div class="card-body">
+                    <div class="icon-badge mb-3 bg-danger-light text-danger">
+                        <i class="fa-solid fa-layer-group fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Deep Learning</h5>
+                    <p class="text-secondary small mb-0">An advanced subset of ML utilizing multi-layered neural architectures. It excels in parsing high-dimensional feature dependencies like complex clinical matrices.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card glass-card border-0 h-100 shadow-sm card-hover p-3">
+                <div class="card-body">
+                    <div class="icon-badge mb-3 bg-warning-light text-warning">
+                        <i class="fa-solid fa-circle-nodes fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Neural Networks</h5>
+                    <p class="text-secondary small mb-0">Computational systems inspired by the biological brain structure. They consist of connected input, hidden (ReLU), and output (Sigmoid) layers that map medical inputs to classification risks.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clinical Applications of AI -->
+    <div class="row align-items-center mb-5 g-5">
+        <div class="col-lg-6">
+            <h3 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-briefcase-medical me-2 text-primary"></i>How AI is Transforming Healthcare</h3>
+            <p class="text-secondary mb-4">
+                Artificial Intelligence is shifting modern medicine from a reactive model to a predictive, preventive paradigm. By mining patient data arrays, neural networks act as clinical assistants, identifying risks before symptoms manifest.
+            </p>
+            
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Disease Prediction</h6>
+                            <p class="text-muted small mb-0">Calculates patient risk profiles using classification layers.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Medical Imaging</h6>
+                            <p class="text-muted small mb-0">CNNs analyzing MRIs, CTs, and X-Rays for lesions.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Drug Discovery</h6>
+                            <p class="text-muted small mb-0">Generates molecular configurations targeting pathogens.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Remote Monitoring</h6>
+                            <p class="text-muted small mb-0">IoT wearable streams detecting real-time anomalies.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Personalized Medicine</h6>
+                            <p class="text-muted small mb-0">Tailors therapeutics matching genomic profiles.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-2 mb-3">
+                        <i class="fa-solid fa-circle-check text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold mb-0">Decision Support</h6>
+                            <p class="text-muted small mb-0">Synthesizes drug interactions and case records for doctors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card bg-primary-light border-0 p-4 rounded-4 shadow-sm position-relative overflow-hidden">
+                <div class="card-body position-relative z-1">
+                    <span class="badge bg-primary text-white mb-3">Critical Medical Principle</span>
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-user-doctor me-2"></i>AI is an Assistant, Not a Replacement</h4>
+                    <p class="text-secondary leading-relaxed mb-4">
+                        The primary directive of clinical AI platforms is <strong>Decision Support</strong>. Neural networks are designed to augment the capabilities of human medical professionals by sorting data, isolating anomalies, and projecting risk scales at speed.
+                    </p>
+                    <div class="alert alert-warning border-0 small mb-0 d-flex gap-2">
+                        <i class="fa-solid fa-triangle-exclamation fs-5 text-warning"></i>
+                        <div>
+                            <strong>Medical Disclaimer:</strong> This application is a clinical validation model. All predictions must be evaluated by licensed medical practitioners before making any therapeutic decisions.
+                        </div>
+                    </div>
+                </div>
+                <div class="decorative-blob"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Back Navigation & Header -->
+        <div class="col-12 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm mb-2"><i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard</a>
+                <h1 class="page-title fw-extrabold mb-1">❤️ Hypertension Prediction</h1>
+                <p class="text-muted mb-0">Cardiovascular Risk Support using TensorFlow Deep Learning</p>
+            </div>
+            
+            <div class="model-meta-badges">
+                <span class="badge bg-secondary-light text-secondary me-2 p-2">
+                    <i class="fa-solid fa-database me-1"></i> Samples: {{ status.sample_count }}
+                </span>
+                <span class="badge bg-secondary-light text-secondary me-2 p-2">
+                    <i class="fa-solid fa-gears me-1"></i> Features: {{ status.feature_count }}
+                </span>
+                <button class="btn btn-sm btn-outline-danger retrain-trigger" data-system="hypertension" {% if status.training_active %}disabled{% endif %}>
+                    <i class="fa-solid fa-arrows-rotate me-1 {% if status.training_active %}fa-spin{% endif %}"></i> 
+                    {% if status.training_active %}Training...{% else %}Retrain Model{% endif %}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="row g-4">
+        <!-- Input Form Section -->
+        <div class="col-lg-7">
+            <div class="card glass-card shadow border-0 mb-4">
+                <div class="card-header border-0 bg-transparent pt-4 px-4 pb-0">
+                    <h5 class="fw-bold"><i class="fa-solid fa-file-medical-flag me-2 text-danger"></i>Cardiovascular Profiles</h5>
+                    <p class="text-muted small mb-0">Fill in the clinical vitals, habits, and measurements below. The deep learning model will perform high-dimensional scaling and classification.</p>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Dynamic Form Loader (Target for script.js) -->
+                    <form id="predictionForm" data-system="hypertension" class="needs-validation" novalidate>
+                        <div id="dynamicFormFields" class="row g-3">
+                            <!-- Loading Skeleton -->
+                            <div class="col-12 text-center py-5">
+                                <div class="spinner-border text-danger" role="status">
+                                    <span class="visually-hidden">Loading fields...</span>
+                                </div>
+                                <p class="text-muted mt-2">Analyzing dataset columns & mapping patient features...</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 mt-4 text-end">
+                            <button class="btn btn-danger btn-lg w-100 shadow" type="submit" id="predictBtn">
+                                <i class="fa-solid fa-circle-nodes me-2"></i>Predict Hypertension Risk
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagnostics Output Section -->
+        <div class="col-lg-5">
+            <div id="resultDashboardContainer" class="h-100">
+                <!-- Idle State -->
+                <div class="card glass-card border-0 shadow text-center p-5 h-100 d-flex flex-column justify-content-center align-items-center" id="resultIdleState">
+                    <div class="icon-avatar bg-danger-light text-danger mb-4 animate-float">
+                        <i class="fa-solid fa-heart-pulse fs-1"></i>
+                    </div>
+                    <h4 class="fw-bold">Awaiting Diagnostic Inputs</h4>
+                    <p class="text-secondary px-4">
+                        Please complete the clinical patient form and click the prediction button to compile the neural network risk results.
+                    </p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="card glass-card border-0 shadow text-center p-5 h-100 d-flex flex-column justify-content-center align-items-center d-none" id="resultLoadingState">
+                    <div class="loading-scanner mb-4">
+                        <div class="scanner-line bg-danger"></div>
+                        <i class="fa-solid fa-brain text-danger display-3"></i>
+                    </div>
+                    <h4 class="fw-bold">Analyzing Clinical Data...</h4>
+                    <p class="text-secondary">Standardizing inputs and running feedforward inference through Neural Network layers.</p>
+                </div>
+
+                <!-- Completed State -->
+                <div class="card glass-card border-0 shadow overflow-hidden h-100 d-none" id="resultActiveState">
+                    <!-- Heading Color-Coded Header -->
+                    <div class="result-header p-4 text-center text-white" id="resultHeader">
+                        <i class="fa-solid fa-circle-check fs-2 mb-2" id="resultIcon"></i>
+                        <h4 class="fw-bold mb-0" id="resultTitle">Prediction Result</h4>
+                        <p class="mb-0 small" id="resultTimestamp"></p>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Risk Meter -->
+                        <div class="risk-gauge-container text-center mb-4">
+                            <span class="d-block text-muted small fw-semibold uppercase tracking-wider mb-2">HYPERTENSION RISK SCORE</span>
+                            <div class="progress risk-bar shadow-sm rounded-pill mb-2" style="height: 16px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-danger" id="resultProgressBar" role="progressbar" style="width: 0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between small text-muted">
+                                <span>0% (Low)</span>
+                                <span class="fw-bold text-dark fs-5" id="resultPercentage">0%</span>
+                                <span>100% (High)</span>
+                            </div>
+                        </div>
+
+                        <!-- Info Grid -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="p-3 bg-light-card rounded-3 border">
+                                    <span class="d-block text-muted small">CONFIDENCE</span>
+                                    <h5 class="fw-bold mb-0 text-dark" id="resultConfidence">0%</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 bg-light-card rounded-3 border">
+                                    <span class="d-block text-muted small">DIAGNOSIS</span>
+                                    <h5 class="fw-bold mb-0 text-dark" id="resultRiskLevel">-</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="p-3 rounded-3 mb-4" id="resultRecommendationBox">
+                            <h6 class="fw-bold mb-1"><i class="fa-solid fa-circle-info me-2"></i>Clinical Recommendation</h6>
+                            <p class="mb-0 small text-secondary" id="resultRecommendationText">-</p>
+                        </div>
+
+                        <!-- Inputs Analyzed Accordion -->
+                        <div class="accordion border rounded-3 overflow-hidden" id="inputsAccordion">
+                            <div class="accordion-item border-0">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed py-2 bg-light-card fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInputs">
+                                        <i class="fa-solid fa-bars-staggered me-2 text-danger"></i> Patient Parameters Submitted
+                                    </button>
+                                </h2>
+                                <div id="collapseInputs" class="accordion-collapse collapse" data-bs-parent="#inputsAccordion">
+                                    <div class="accordion-body p-0">
+                                        <table class="table table-sm table-striped mb-0 text-secondary small">
+                                            <tbody id="resultInputsTable">
+                                                <!-- Dynamic Rows -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

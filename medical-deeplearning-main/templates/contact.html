@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card glass-card border-0 shadow overflow-hidden">
+                <div class="row g-0">
+                    <!-- Contact Information Column -->
+                    <div class="col-md-5 bg-primary text-white p-5 d-flex flex-column justify-content-between contact-sidebar position-relative">
+                        <div class="contact-sidebar-content">
+                            <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill font-weight-semibold">Get In Touch</span>
+                            <h3 class="fw-bold mb-4">Contact Information</h3>
+                            <p class="mb-4 small text-white-50">Have questions about the neural network layers, datasets preprocessing pipeline, or model hyperparameters? Please reach out using the details below or fill the form.</p>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="contact-icon me-3 bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <span class="d-block text-white-50 small">DEVELOPED BY</span>
+                                    <span class="fw-semibold">V. Sai Yasaswi</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="contact-icon me-3 bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-code-fork"></i>
+                                </div>
+                                <div>
+                                    <span class="d-block text-white-50 small">DEPARTMENT</span>
+                                    <span class="fw-semibold">Artificial Intelligence & Data Science</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="contact-icon me-3 bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+                                <div>
+                                    <span class="d-block text-white-50 small">INSTITUTION</span>
+                                    <span class="fw-semibold">Narayana Engineering College, Nellore</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                <div class="contact-icon me-3 bg-white text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="d-block text-white-50 small">ACADEMIC EMAIL</span>
+                                    <span class="fw-semibold">saiyasaswi98@gmail.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-bg-blob"></div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="col-md-7 p-5">
+                        <h3 class="fw-bold mb-2">Send Message</h3>
+                        <p class="text-muted small mb-4">Please submit your feedback or questions using the secure inquiry system below.</p>
+                        
+                        <form id="contactForm" action="{{ url_for('contact') }}" method="POST" class="needs-validation {% if success %}d-none{% endif %}" novalidate>
+                            <div class="mb-3">
+                                <label for="contactName" class="form-label small fw-semibold">Full Name</label>
+                                <input type="text" class="form-control" id="contactName" name="name" placeholder="Enter your full name" required>
+                                <div class="invalid-feedback">Please enter your name.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactEmail" class="form-label small fw-semibold">Email Address</label>
+                                <input type="email" class="form-control" id="contactEmail" name="email" placeholder="Enter your academic/personal email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label small fw-semibold">Your Message / Inquiry</label>
+                                <textarea class="form-control" id="contactMessage" name="message" rows="4" placeholder="Detail your feedback or technical question..." required></textarea>
+                                <div class="invalid-feedback">Please enter your message.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 py-2.5 shadow mt-2" id="contactSubmitBtn">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                        
+                        <!-- Success Alert (Hidden initially) -->
+                        <div class="alert alert-success {% if success %}d-flex{% else %}d-none{% endif %} mt-3 align-items-center" id="contactSuccessAlert" role="alert">
+                            <i class="fa-solid fa-circle-check me-2 fs-4"></i>
+                            <div>
+                                <strong>Message Sent!</strong> Thank you for your inquiry. Sai Yasaswi will respond to your academic query shortly.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
